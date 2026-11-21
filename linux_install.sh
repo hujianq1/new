@@ -59,7 +59,7 @@ detect_arch() {
     arch=$(uname -m)
     case $arch in
         x86_64)
-            RELEASE_ARCH="x86_64-linux"
+            RELEASE_ARCH="x86_64-linux-musl"
             ;;
         aarch64)
             RELEASE_ARCH="aarch64-linux-musl"
