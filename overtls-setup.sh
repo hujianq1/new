@@ -233,7 +233,7 @@ host,port,backend,mode,cert,key,version,secret_file=sys.argv[1:];port=int(port);
 secret=Path(secret_file).read_text() or secrets.token_urlsafe(32)
 tunnel='/'+secret+'/'
 server={'remarks':'OverTLS standalone','tunnel_path':tunnel,'server_settings':{'disable_tls':False,'certfile':'/etc/overtls-oneclick/fullchain.pem','keyfile':'/etc/overtls-oneclick/privkey.pem','forward_addr':'http://127.0.0.1:'+str(backend),'listen_host':'0.0.0.0','listen_port':port}}
-client={'remarks':host,'tunnel_path':tunnel,'client_settings':{'disable_tls':False,'server_host':host,'server_port':port,'server_domain':host,'dangerous_mode':False,'listen':'mixed://127.0.0.1:1080'}}
+client={'remarks':host,'tunnel_path':tunnel,'client_settings':{'disable_tls':False,'server_host':host,'server_port':port,'server_domain':host,'dangerous_mode':False,'listen':'mixed://127.0.0.1:1080','listen_host':'127.0.0.1','listen_port':1080,'listen_user':'','listen_password':''}}
 etc=Path('/etc/overtls-oneclick')
 (etc/'server.json').write_text(json.dumps(server,indent=2)+'\n')
 (etc/'client.json').write_text(json.dumps(client,indent=2)+'\n')
@@ -343,6 +343,21 @@ from pathlib import Path
 base=Path(sys.argv[1])
 server=json.loads((base/'server.json').read_text())
 client=json.loads((base/'client.json').read_text())
+# Preserve the modern listen URI and add legacy fields for older OverTLS clients.
+from urllib.parse import urlsplit,unquote
+settings=client['client_settings']
+listen_uri=settings.get('listen')
+if listen_uri:
+    parsed=urlsplit(listen_uri)
+    settings['listen_host']=parsed.hostname or '127.0.0.1'
+    settings['listen_port']=parsed.port or 1080
+    settings['listen_user']=unquote(parsed.username or '')
+    settings['listen_password']=unquote(parsed.password or '')
+else:
+    settings.setdefault('listen_host','127.0.0.1')
+    settings.setdefault('listen_port',1080)
+    settings.setdefault('listen_user','')
+    settings.setdefault('listen_password','')
 if server.get('tunnel_path') != client.get('tunnel_path'):
     raise SystemExit('Server/client tunnel paths differ; refusing to export inconsistent configuration.')
 result={
@@ -428,4 +443,3 @@ main() {
 }
 # The guard allows function-level offline tests without running installation.
 if [[ ${BASH_SOURCE[0]} = "$0" ]]; then main "$@"; fi
-
