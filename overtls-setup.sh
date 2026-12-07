@@ -28,13 +28,13 @@ trap cleanup EXIT
 trap 'printf "Failed at line %s (exit %s).\n" "$LINENO" "$?" >&2' ERR
 need_root() { [ "$(id -u)" = 0 ] || die 'Run with sudo bash overtls-setup.sh'; }
 ask() {
-    local var=$1 label=$2 default=${3:-} answer
+    local var=$1 label=$2 default=${3:-} __ask_input
     [ -r /dev/tty ] && [ -w /dev/tty ] || die 'An interactive terminal is required. Download the script, then run it with sudo bash.'
     printf '%s' "$label" >/dev/tty
     [ -z "$default" ] || printf ' [%s]' "$default" >/dev/tty
     printf ': ' >/dev/tty
-    IFS= read -r answer </dev/tty || die 'Input cancelled.'
-    printf -v "$var" '%s' "${answer:-$default}"
+    IFS= read -r __ask_input </dev/tty || die 'Input cancelled.'
+    printf -v "$var" '%s' "${__ask_input:-$default}"
 }
 valid_port() { [[ $1 =~ ^[0-9]{1,5}$ ]] && ((10#$1 >= 1 && 10#$1 <= 65535)); }
 free_port() {
@@ -428,3 +428,4 @@ main() {
 }
 # The guard allows function-level offline tests without running installation.
 if [[ ${BASH_SOURCE[0]} = "$0" ]]; then main "$@"; fi
+
