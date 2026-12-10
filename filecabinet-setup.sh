@@ -732,7 +732,7 @@ usage(){
 EOF
 }
 TITLE='文件柜协议安装脚本（由 孤海独舟 制作）'
-SITE='www.94042494.xyz'
+SITE='www.94042494.xyz/脚本精选/'
 main(){
     local action=${1:-menu}
     case "$action" in firewall-apply|firewall-remove) ;; *) printf '\n\033[1;32m=== %s ===\033[0m\n\033[0;32m%s\033[0m\n' "$TITLE" "$SITE";;esac
