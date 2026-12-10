@@ -1,9 +1,4 @@
 #!/usr/bin/env bash
-# NaiveProxy Misaka-derived installer, revision M1.7: allow Speedtest destination ports.
-# Based on Misaka-blog/naiveproxy-script/naiveproxy.sh (MisakaNo), AGPL-3.0.
-# Upstream: https://github.com/Misaka-blog/naiveproxy-script
-# Modified: namespaced services, verified core, ACME renewal, update/rollback, safe config.
-# License: GNU AGPL v3, see accompanying LICENSE; corresponding source is this script.
 set -Eeuo pipefail
 umask 077
 export LC_ALL=C PYTHONUTF8=1
