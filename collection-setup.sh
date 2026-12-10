@@ -692,8 +692,6 @@ uninstall(){
     log "已移除运行服务；文件仍在$APP，root私有。证书/账号记录及Docker保留。"
     printf '保留目录不会自动重用；若重装请先备份并规划迁移，不要盲目删除。原自动证书可能因站点撤下续期失败，确认不再需要后手动管理。\n'
 }
-TITLE='文件柜协议安装脚本（由 孤海独舟 制作）'
-SITE='www.94042494.xyz/脚本精选/'
 menu(){
     WORK=$(mktemp -d);local runner="$WORK/menu.sh" choice action
     cp -- "$(readlink -f -- "${BASH_SOURCE[0]}")" "$runner";chmod 700 "$runner"
@@ -704,6 +702,8 @@ menu(){
         if bash "$runner" "$action"; then printf '\n操作结束，返回菜单。\n';else printf '\n操作失败或取消，请检查上方提示，不要重复强行安装。\n';fi
     done
 }
+TITLE='文件柜协议安装脚本（由 孤海独舟 制作）'
+SITE='www.94042494.xyz/脚本精选/'
 main(){
     if [ "${1:-}" = help ] || [ "${1:-}" = --help ]; then
         printf '个人收藏库：sudo bash collection-setup.sh [install|resume|info|status|backup|uninstall]\n默认中文菜单。安装后 sudo collection-menu。仅64位Ubuntu，按Docker/Compose与系统实际能力检测，非所有版本实机保证。\n';return
