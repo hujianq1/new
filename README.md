@@ -1,7 +1,7 @@
 [README.md](https://github.com/user-attachments/files/36156951/README.md)
 # Brook 一键管理脚本
 
-`sudo bash brook.sh` 运行中文菜单。绿色标题：Brook协议安装脚本（由AI制作）/ www.94042494.xyz。
+`sudo bash brook.sh` 运行中文菜单。绿色标题：Brook协议安装脚本（由 孤海独舟 制作）/ www.94042494.xyz/脚本精选/。
 
 ## 菜单
 
