@@ -775,7 +775,7 @@ menu(){
     new_work;local runner="$WORK/menu.sh" answer action
     cp -- "$(readlink -f -- "${BASH_SOURCE[0]}")" "$runner";chmod 700 "$runner"
     while true;do
-    printf '\n%bNaiveProxy 一键配置脚本（Misaka 改编版）%b\n' "$GREEN" "$PLAIN"
+    printf '\n%bNaiveProxy 一键配置脚本（孤海独舟编写）%b\n' "$GREEN" "$PLAIN"
     echo -e " ${GREEN}1.${PLAIN} 安装 NaiveProxy"
     echo -e " ${GREEN}2.${PLAIN} ${RED}彻底卸载 NaiveProxy${PLAIN}"
     echo " -------------"
