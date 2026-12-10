@@ -692,6 +692,8 @@ uninstall(){
     log "已移除运行服务；文件仍在$APP，root私有。证书/账号记录及Docker保留。"
     printf '保留目录不会自动重用；若重装请先备份并规划迁移，不要盲目删除。原自动证书可能因站点撤下续期失败，确认不再需要后手动管理。\n'
 }
+TITLE='文件柜协议安装脚本（由 孤海独舟 制作）'
+SITE='www.94042494.xyz/脚本精选/'
 menu(){
     WORK=$(mktemp -d);local runner="$WORK/menu.sh" choice action
     cp -- "$(readlink -f -- "${BASH_SOURCE[0]}")" "$runner";chmod 700 "$runner"
