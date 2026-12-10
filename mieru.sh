@@ -359,6 +359,7 @@ bbr(){
     log 'BBR 脚本已执行；该设置是全系统的，卸载 mieru 不会撤销。'
 }
 TITLE='mieru协议安装脚本（由孤海独舟制作）'
+SITE='www.94042494.xyz/脚本精选/'
 menu(){
     local pick
     while true;do
