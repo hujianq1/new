@@ -1,39 +1,48 @@
-[README.md](https://github.com/user-attachments/files/36156951/README.md)
-# Brook 一键管理脚本
+# 脚本精选
 
-`sudo bash brook.sh` 运行中文菜单。绿色标题：Brook协议安装脚本（由 孤海独舟 制作）/ www.94042494.xyz/脚本精选/。
+VPS 自用一键脚本合集：6 个代理协议安装/管理脚本 ＋ 2 个自托管应用。
+绿色标题署名：孤海独舟 制作 / www.94042494.xyz/脚本精选/
 
-## 菜单
+所有脚本同一条底线：**只部署自己的文件，不停别人的服务、不改动系统防火墙**；各脚本无共享路径，端口不冲突即可共存。
 
-1. 安装 Brook
-2. 彻底卸载
-3. 启动/停止/重启
-4. 修改配置
-5. 更新 Brook
-6. 查看状态
-0. 退出
+## 代理协议
 
-也支持子命令：`install|uninstall|update|status`。客户端配置在安装最后直接输出在 SSH 终端，不再单独设菜单项。
+| 脚本 | 协议 | 域名/证书 | 运行方式 |
+|---|---|---|---|
+| [anytls-install.sh](anytls-install.sh) | AnyTLS（sing-box 独立服务） | 需域名＋Let's Encrypt（standalone 占用 80） | `sudo DOMAIN=域名 EMAIL=邮箱 bash anytls-install.sh`，装完直接输出分享链接 |
+| [overtls-setup.sh](overtls-setup.sh) | OverTLS | 需域名（灰云直连）＋Let's Encrypt | `sudo bash overtls-setup.sh`（交互式） |
+| [naiveproxy.sh](naiveproxy.sh) | NaïveProxy | 需域名＋证书 | `sudo bash naiveproxy.sh`（交互式） |
+| [mieru.sh](mieru.sh) | Mieru | 免证书 | `sudo bash mieru.sh`（中文菜单） |
+| [shadowquic.sh](shadowquic.sh) | ShadowQUIC（QUIC） | 免证书 | `sudo bash shadowquic.sh`（中文菜单） |
+| [brook.sh](brook.sh) | Brook | 免证书 | `sudo bash brook.sh`（中文菜单） |
 
-## 说明
+## 自托管应用
 
-- 使用 txthinking/brook 官方预编译静态二进制（x86_64/ARM64），无需编译，任何 glibc 版本可用。
-- 标准 brook server 模式：`brook server -l :端口 -p 密码`，同一端口同时使用 **TCP 和 UDP**；不放 TLS、不需要证书和域名。
-- 安装时输入：服务器公网 IPv4 或域名、端口（1025–65535）、密码（8–128位，明文显示输入，允许字母、数字及 `! @ % + = _ : . , ? ~ -`）。
-- 端口占用检查同时检测 TCP 和 UDP；被占用时不停止其他程序。
-- 下载走 GitHub API `releases/latest`，要求官方 SHA256 digest，逐字节校验并核对 ELF 架构与版本输出；网络失败不误报已是最新。
-- 独立 systemd 服务 `brook-oneclick.service`，专用系统用户 `brook-oc`，配置在 `/etc/brook-oneclick`（600 权限），核心在 `/usr/local/lib/brook-oneclick`，备份在 `/var/backups/brook-oneclick`。
-- 菜单 2 无条件卸载本脚本部署：停用服务、结束使用本脚本核心的进程、删除全部文件和账户；通过其他方式（如 nami）安装的 Brook 不受影响。
-- 更新前自动备份核心/配置/服务文件，失败自动回滚；同版本不重复更新，不降级。
+| 脚本 | 应用 | 运行方式 |
+|---|---|---|
+| [filecabinet-setup.sh](filecabinet-setup.sh) | 私人文件柜：网页文件浏览＋chroot SFTP，与现有 nginx 共存 | `sudo bash filecabinet-setup.sh`（交互式） |
+| [collection-setup.sh](collection-setup.sh) | 收藏库：Karakeep 书签/网页存档（Docker） | `sudo bash collection-setup.sh`（交互式） |
+
+## 通用约定
+
+- 仅支持 systemd 主机（Ubuntu 20.04+ / Debian 系），x86_64 / ARM64 为主
+- 每个脚本使用独立的目录、专用系统用户与 systemd 服务，卸载菜单可完整移除自身
+- 更新前自动备份核心/配置，失败自动回滚；同版本不重复更新、不降级
+- 二进制一律取上游 GitHub Releases，SHA256 校验后落位
+- 云安全组/防火墙需自行放行所选端口（如 OCI Security List）
+
+## Brook 详细说明
+
+`sudo bash brook.sh` 运行中文菜单，也支持子命令 `install|uninstall|update|status`。
+菜单：1 安装 / 2 彻底卸载 / 3 启动·停止·重启 / 4 修改配置 / 5 更新 / 6 状态 / 0 退出；客户端配置在安装最后直接输出到终端，含 `brook://` 导入链接。
+
+- 标准 brook server 模式：同一端口同时使用 TCP＋UDP；不放 TLS、不需要证书和域名
+- 端口占用检查同时检测 TCP/UDP；密码 8–128 位，明文显示输入
+- 独立服务 `brook-oneclick.service`、专用用户 `brook-oc`、配置在 `/etc/brook-oneclick`（600 权限）
+- 更新前自动备份，失败自动回滚；通过其他方式（如 nami）安装的 Brook 不受菜单 2 影响
+- 客户端：官方 App 填地址＋密码，或命令行 `brook client -s 地址:端口 -p 密码`（本机 SOCKS5 127.0.0.1:1080）
 
 ## 安全须知
 
-- 密码作为命令行参数传给 brook，`/proc/<pid>/cmdline` 对本机所有用户可读（上游 CLI 不支持配置文件传入密码）；服务单元文件已设 600，但单用户 VPS 之外请自行评估。
-- 客户端：官方 App（iOS/Android/macOS/Windows）填地址+密码，或命令行 `brook client -s 地址:端口 -p 密码`（本机 SOCKS5 127.0.0.1:1080）；菜单 5 显示 `brook://` 导入链接。
-- 云安全组/防火墙需手动放行所选端口的 **TCP 和 UDP**。
-- 仅支持 systemd 主机、公网 IPv4 或解析到 IPv4 的域名；Ubuntu 所有版本为有限支持（脚本未在全部版本实测）。
-
-## 与其他脚本的兼容性
-
-- 与 ShadowQUIC、Mieru、NaïveProxy、OverTLS、文件柜无共享路径；端口不冲突即可共存。
-- Brook 使用独立端口，不会抢占 443/80；不改动系统防火墙和网络设置。
+- Brook：密码经命令行参数传入，`/proc/<pid>/cmdline` 对本机所有用户可读（上游 CLI 不支持配置文件传密码）；服务单元已设 600，单用户 VPS 之外请自行评估
+- 各代理脚本生成的密码/配置文件均在服务器本地（600 权限目录），请勿公开
