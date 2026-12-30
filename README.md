@@ -49,3 +49,11 @@ VPS 自用一键脚本合集：6 个代理协议安装/管理脚本 ＋ 2 个自
 
 - Brook：密码经命令行参数传入，`/proc/<pid>/cmdline` 对本机所有用户可读（上游 CLI 不支持配置文件传密码）；服务单元已设 600，单用户 VPS 之外请自行评估
 - 各代理脚本生成的密码/配置文件均在服务器本地（600 权限目录），请勿公开
+
+## 相关仓库
+
+- [vncbrowser](https://github.com/hujianq1/vncbrowser) — 自托管 Web VNC 一键装（Chrome 常驻浏览器）
+
+## License
+
+GPL-3.0 —— 见 [LICENSE](LICENSE)
